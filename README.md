@@ -3,9 +3,19 @@
 Trip logbook, charging, battery and tyre dashboard for **BYD DiLink 5.0** head units (tested on BYD Sealion 7, Android 11).
 Kniha jázd, nabíjanie, batéria a pneumatiky priamo na displeji auta BYD (DiLink 5.0).
 
-**[⬇ Stiahnuť / Download v0.9.31](https://github.com/andrejhlatky13/bydbyah/releases/latest/download/byd-by-ah-public.apk)** · [all releases](https://github.com/andrejhlatky13/bydbyah/releases)
+> [!WARNING]
+> **Teplota batérie / Battery temperature**
+> - **SK:** Hodnota teploty batérie zatiaľ nie je správna. Pracujeme na jej správnom zobrazení.
+> - **EN:** The battery temperature value is not correct yet. We are working on showing the correct value.
+> - **CS:** Hodnota teploty baterie zatím není správná. Pracujeme na jejím správném zobrazení.
+> - **HU:** Az akkumulátor hőmérsékleti értéke egyelőre nem pontos. Dolgozunk a helyes érték megjelenítésén.
+> - **PL:** Wartość temperatury akumulatora nie jest jeszcze prawidłowa. Pracujemy nad wyświetlaniem poprawnej wartości.
+> - **DE:** Der Wert der Batterietemperatur ist noch nicht korrekt. Wir arbeiten an der richtigen Anzeige.
+> - **ZH:** 电池温度数值目前尚不准确。我们正在努力显示正确的数值。
 
-SHA-256 (v0.9.31): `68ce8234056086d64b20ebcd39ac5e38203d1f6ae07eafd3a25fbb0be901542e`
+**[⬇ Stiahnuť / Download v0.9.39](https://github.com/andrejhlatky13/bydbyah/releases/latest/download/byd-by-ah-public.apk)** · [all releases](https://github.com/andrejhlatky13/bydbyah/releases)
+
+SHA-256 (v0.9.39): `7976d4dfe17098c60e3a4c460687ed629a97567a575dc293c74ebfb38b4ec9ac`
 
 ---
 

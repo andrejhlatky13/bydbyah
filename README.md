@@ -3,19 +3,19 @@
 Trip logbook, charging, battery and tyre dashboard for **BYD DiLink 5.0** head units (tested on BYD Sealion 7, Android 11).
 Kniha jázd, nabíjanie, batéria a pneumatiky priamo na displeji auta BYD (DiLink 5.0).
 
-> [!WARNING]
-> **Teplota batérie / Battery temperature**
-> - **SK:** Hodnota teploty batérie zatiaľ nie je správna. Pracujeme na jej správnom zobrazení.
-> - **EN:** The battery temperature value is not correct yet. We are working on showing the correct value.
-> - **CS:** Hodnota teploty baterie zatím není správná. Pracujeme na jejím správném zobrazení.
-> - **HU:** Az akkumulátor hőmérsékleti értéke egyelőre nem pontos. Dolgozunk a helyes érték megjelenítésén.
-> - **PL:** Wartość temperatury akumulatora nie jest jeszcze prawidłowa. Pracujemy nad wyświetlaniem poprawnej wartości.
-> - **DE:** Der Wert der Batterietemperatur ist noch nicht korrekt. Wir arbeiten an der richtigen Anzeige.
-> - **ZH:** 电池温度数值目前尚不准确。我们正在努力显示正确的数值。
+> [!NOTE]
+> **v0.9.40**
+> - **SK:** Teplota batérie bola chybná, bola odstránená. Aplikácia je teraz zadarmo pre všetkých.
+> - **EN:** The battery temperature was wrong and has been removed. The app is now free for everyone.
+> - **CS:** Teplota baterie byla chybná, byla odstraněna. Aplikace je nyní zdarma pro všechny.
+> - **HU:** Az akkumulátor hőmérséklete hibás volt, eltávolítottuk. Az alkalmazás mostantól mindenkinek ingyenes.
+> - **PL:** Temperatura akumulatora była błędna, została usunięta. Aplikacja jest teraz darmowa dla wszystkich.
+> - **DE:** Die Batterietemperatur war fehlerhaft und wurde entfernt. Die App ist jetzt für alle kostenlos.
+> - **ZH:** 电池温度数据有误，已被移除。本应用现在对所有人免费。
 
-**[⬇ Stiahnuť / Download v0.9.39](https://github.com/andrejhlatky13/bydbyah/releases/latest/download/byd-by-ah-public.apk)** · [all releases](https://github.com/andrejhlatky13/bydbyah/releases)
+**[⬇ Stiahnuť / Download v0.9.40](https://github.com/andrejhlatky13/bydbyah/releases/latest/download/byd-by-ah-public.apk)** · [all releases](https://github.com/andrejhlatky13/bydbyah/releases)
 
-SHA-256 (v0.9.39): `7976d4dfe17098c60e3a4c460687ed629a97567a575dc293c74ebfb38b4ec9ac`
+SHA-256 (v0.9.40): `b8ac3ef59f15419e82cfe4c6f8af2a9f37bd8e0be4f3219a35f19afcc1eefc2d`
 
 ---
 
@@ -35,14 +35,14 @@ SHA-256 (1.0.5): `cdb13cba673c34d192dd15f630968b247e32878dd1ab5096bb8144bef4533d
 
 ## 🇸🇰 Slovensky
 
-- **Slovensko: 30 dní zadarmo**, ostatné krajiny **14 dní zadarmo** po zadaní e-mailu. Potom sa aplikácia uzamkne.
-- **Ľubovoľný príspevok a aplikácia je odomknutá navždy:** podpor vývoj cez [Buy Me a Coffee](https://www.buymeacoffee.com/andrejhlatt) akoukoľvek sumou a zadaj tam **ten istý e-mail** ako v aplikácii. Odomknutie pridáme zvyčajne do 24 hodín. V aplikácii potom stlač *Skontrolovať odomknutie*.
-- E-mail sa nikam neposiela. Aplikácia porovnáva iba jeho odtlačok (solený SHA-256) so zoznamom [`licenses.json`](licenses.json).
+- **Aplikácia je zadarmo pre všetkých** – bez skúšobného obdobia a bez obmedzení, vo všetkých krajinách a jazykoch.
+- **Podporiť (nepovinné):** ak chcete, môžete podporiť vývoj cez [Buy Me a Coffee](https://www.buymeacoffee.com/andrejhlatt). Nič sa tým neodomyká, všetko je už odomknuté.
+- E-mail je **nepovinný**. Ak ho zadáte a zaškrtnete súhlas, uložíme ho len na otázky o spokojnosti s aplikáciou ([ochrana súkromia](PRIVACY.md)).
 - Aktualizácie: aplikácia sama zistí novú verziu a ponúkne tlačidlo **Aktualizovať**.
 
 | Funkcia | Slovensko | Iná krajina |
 |---|:-:|:-:|
-| Skúšobné obdobie | 30 dní | 14 dní |
+| Cena | zadarmo | zadarmo |
 | Jazdy, Trip A/B, mapa | ✅ | ✅ |
 | Nabíjanie, batéria, teploty článkov | ✅ | ✅ |
 | Tlak a teplota pneumatík | ✅ | ✅ |
@@ -64,13 +64,13 @@ SHA-256 (1.0.5): `cdb13cba673c34d192dd15f630968b247e32878dd1ab5096bb8144bef4533d
    ```sh
    S=$CAR:5555; P=sk.hlatky.bydbyah; adb connect $S; A="adb -s $S shell"; for p in $($A dumpsys package $P | grep -o 'android\.permission\.[A-Z0-9_]*' | sort -u); do $A pm grant $P $p 2>/dev/null; done; APPUID=$($A dumpsys package $P | grep -m1 -o 'userId=[0-9]*' | cut -d= -f2); $A dumpsys deviceidle whitelist +$P; $A cmd netpolicy add restrict-background-whitelist $APPUID; $A settings put global hidden_api_policy 1; $A settings put global hidden_api_blacklist_exemptions 'Lcom/ts/,Ldalvik/system/'; $A cmd appops set $P RUN_ANY_IN_BACKGROUND allow; $A cmd appops set $P RUN_IN_BACKGROUND allow; $A appops set $P SYSTEM_ALERT_WINDOW allow; X=$P/sk.hlatky.evlog.service.AutoStartA11y; E=$($A settings get secure enabled_accessibility_services | tr -d '\r'); echo "prístupnosť pred: $E"; case ":$E:" in *":$X:"*|*":$P/sk.hlatky.evlog.service.AutoStartA11y:"*) ;; "::"|":null:") $A settings put secure enabled_accessibility_services $X;; *) $A settings put secure enabled_accessibility_services "'$E:$X'";; esac; $A settings put secure accessibility_enabled 1; echo "prístupnosť teraz: $($A settings get secure enabled_accessibility_services)"; $A cmd notification allow_listener $P/sk.hlatky.evlog.service.AutoStartNls; $A am force-stop $P; $A am start -n $P/sk.hlatky.evlog.ui.MainActivity; sleep 3; K=$($A pm path $P | head -1 | cut -d: -f2 | tr -d '\r'); $A "CLASSPATH=$K app_process /system/bin sk.hlatky.evlog.sup.Supervisor --daemon"; sleep 3; $A "pidof bydbyah_sup; tail -n 3 /data/local/tmp/bydbyah-sup.log"
    ```
-4. Otvor aplikáciu, vyber krajinu a jazyk, zadaj e-mail.
+4. Otvor aplikáciu, vyber krajinu a jazyk (e-mail pre spätnú väzbu je nepovinný).
 
 ## 🌍 English
 
-- **30-day free trial in Slovakia**, **14 days** in other countries, after entering your e-mail; then the app locks.
-- **Any amount unlocks it forever:** support via [Buy Me a Coffee](https://www.buymeacoffee.com/andrejhlatt) using **the same e-mail** as in the app. Unlocks are usually added within 24 h; then tap *Check unlock*.
-- Your e-mail never leaves the car – the app only compares a salted SHA-256 fingerprint with [`licenses.json`](licenses.json).
+- **The app is free for everyone** – no trial and no limits, in every country and language.
+- **Support (optional):** if you like, you can support development via [Buy Me a Coffee](https://www.buymeacoffee.com/andrejhlatt). It unlocks nothing – everything is already unlocked.
+- Your e-mail is **optional**. If you enter it and tick the consent box, it is stored only to ask you about your satisfaction with the app ([privacy](PRIVACY.md)).
 - The VAT logbook (Slovak § 85n) is only shown when you choose *Slovensko*. Language is independent of country.
 - Updates: the app checks GitHub Releases and offers an **Update** button.
 
